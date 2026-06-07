@@ -11,10 +11,11 @@
         "UIViewControllerBasedStatusBarAppearance": true,
         "ITSAppUsesNonExemptEncryption": false
       },
-      "bundleIdentifier": "com.revokslab.expo-template"
+      "bundleIdentifier": "com.revokslab.expotemplate"
     },
     "android": {
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.revokslab.expotemplate"
     },
     "web": {
       "output": "server"

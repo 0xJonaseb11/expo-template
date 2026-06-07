@@ -3,42 +3,37 @@
 **Android and web** are the active targets. Skip iOS-specific UI unless explicitly requested.
 
 - Platform checks: `process.env.EXPO_OS` (`"android"` | `"web"` | `"ios"`)
-- **Android**: drawer + stack, Lucide via `@/components/icon`; test with **Expo Go** (`bun start` → scan QR) or dev build (`bun run android`)
-- **Web**: sidebar layout in `_layout.web.tsx`, Radix menus/tooltips, responsive `md:` breakpoints (`bun run web` or `npx agent-browser`)
-- Shared: Uniwind tokens, Lucide icons, same routes in `src/app/` — use `*.web.tsx` / `*.android.tsx` when layouts diverge
-- Read skills: `android-expo-app`, `expo-web-app`, `mobile-app-design`, `android-forms-and-input`, `uniwind`, `building-native-ui`
+- **Android phone**: Expo Go **SDK 56** (not Play Store Expo Go) + Wi‑Fi QR scan
+- **Web**: `npm run web`
+- Read skills: `android-expo-app`, `expo-web-app`, `mobile-app-design`, `uniwind`, `building-native-ui`
 
 Use `bunx expo install` to add dependencies.
 
-When searching Apple docs, replace https://developer.apple.com with https://sosumi.ai to read as markdown. e.g. https://sosumi.ai/documentation/Xcode/configuring-app-groups instead of https://developer.apple.com/documentation/xcode/configuring-app-groups
+When searching Apple docs, replace https://developer.apple.com with https://sosumi.ai to read as markdown.
 
 ## Pressable Style Functions
 
-Do NOT use the function form of `style` on `Pressable` (e.g. `style={({ pressed }) => ({ ... })}`). This is not supported when using Uniwind. Instead, use `className` with the `active:` modifier for pressed states (e.g. `className="bg-transparent active:bg-muted"`).
+Do NOT use the function form of `style` on `Pressable`. Use `className` with `active:` instead.
 
 ## CSS Variables
 
-Do NOT use CSS variables (e.g. `var(--app-muted)`) directly in inline `style` props. Instead, use Tailwind classes. The design tokens in `global.css` are mapped to Tailwind colors via the `@theme` block, so use classes like `bg-muted`, `bg-accent`, `border-border`, `text-foreground`, etc. For pressed/active states, use `active:bg-muted` on Pressable components via `className`.
+Do NOT use CSS variables in inline `style` props. Use Tailwind classes (`bg-muted`, `text-foreground`, etc.).
 
 ## Verification
 
-**Try Expo Go first** for day-to-day Android testing — fastest iteration, no native build required.
+This project uses **Expo SDK 56**. Play Store Expo Go is an older SDK and shows "incompatible" — install **Expo Go SDK 56** on your phone instead.
 
 ```bash
-bun install
-bun start                # Dev server — scan QR with Expo Go on Android
+npm install
+npm start          # Expo Go mode (--go); scan QR on same Wi-Fi
+npm run web        # browser
 ```
 
-| Target | Command | When |
-|--------|---------|------|
-| Android (Expo Go) | `bun start` → Expo Go app | Default for UI, navigation, styling |
-| Android (dev build) | `bun run android` | Native module not in Expo Go, pre-release QA |
-| Web | `bun run web` or `npx agent-browser` | Sidebar, Radix, responsive layout |
+Expo Go SDK 56 APK (install once on phone, uninstall Play Store version first):
+https://github.com/expo/expo-go-releases/releases/download/Expo-Go-56.0.1/Expo-Go-56.0.1.apk
 
-Use a **custom dev build** only when Expo Go lacks a dependency (new native module, Uniwind Pro, etc.) or you need production-like behavior. The repo includes `expo-dev-client` for when you do build locally.
-
-iOS (`npx serve-sim`) only when explicitly building for Apple platforms.
+For native dev builds: `npm run android` (requires Android SDK / Android Studio).
 
 ## Metadata
 
-Manage Apple App Store metadata and screenshots with `npx eas-cli@latest metadata:pull` and `npx eas-cli@latest metadata:push`.
+Manage Apple App Store metadata with `npx eas-cli@latest metadata:pull` and `metadata:push`.
